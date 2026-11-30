@@ -4,74 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alon Shabat | Contact</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="How to reach Alon Shabat: email, LinkedIn, Medium and GitHub." />
   <script>
     (() => {
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme === "dark") {
-        document.documentElement.classList.add("dark");
-      }
+      const root = document.documentElement;
+      root.classList.add("js");
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) root.classList.add("dark");
     })();
   </script>
-    <script src="src/fetcher.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="container header-inner">
     <a href="index.html" class="site-name">Alon Shabat</a>
 
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
+      <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle">
-     Dark theme
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
+      <span aria-hidden="true">Dark</span>
+      <span class="theme-toggle__track" aria-hidden="true">
+        <span class="theme-toggle__knob">
+          <svg class="icon-sun" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3" fill="currentColor"/></svg>
+          <svg class="icon-moon" viewBox="0 0 10 10"><path d="M6.5 1a4 4 0 1 0 2.5 7A3.2 3.2 0 0 1 6.5 1z" fill="currentColor"/></svg>
+        </span>
+      </span>
     </button>
   </div>
 </header>
 
-  <main class="container main-content">
+  <main id="main" class="container main-content">
     <section class="page-intro">
-      <p class="eyebrow">Contact</p>
       <h1>Let’s connect</h1>
       <p class="lead">
         You can find me on the platforms below or reach out directly by email.
       </p>
     </section>
 
-    <section class="contact-grid single-column">
-      <div class="contact-card">
-        <ul class="contact-list">
-          <li>
-            <strong>Email:</strong>
-            <a href="mailto:alonshabat@gmail.com">alonshabat@gmail.com</a>
-          </li>
-          <li>
-            <strong>LinkedIn:</strong>
-            <a href="https://www.linkedin.com/in/alon-shabat/" target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/alon-shabat
-            </a>
-          </li>
-          <li>
-            <strong>Medium:</strong>
-            <a href="https://medium.com/@alonshabat" target="_blank" rel="noopener noreferrer">
-              medium.com/@alonshabat
-            </a>
-          </li>
-          <li>
-            <strong>GitHub:</strong>
-            <a href="https://github.com/OakSat" target="_blank" rel="noopener noreferrer">
-              github.com/OakSat
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <dl class="contact-list">
+      <dt>Email</dt>
+      <dd><a href="mailto:alonshabat@gmail.com">alonshabat@gmail.com</a></dd>
+
+      <dt>LinkedIn</dt>
+      <dd><a href="https://www.linkedin.com/in/alon-shabat/" target="_blank" rel="noopener noreferrer">linkedin.com/in/alon-shabat</a></dd>
+
+      <dt>Medium</dt>
+      <dd><a href="https://medium.com/@alonshabat" target="_blank" rel="noopener noreferrer">medium.com/@alonshabat</a></dd>
+
+      <dt>GitHub</dt>
+      <dd><a href="https://github.com/OakSat" target="_blank" rel="noopener noreferrer">github.com/OakSat</a></dd>
+    </dl>
   </main>
 
-    <footer id="footer-container"></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-links">
+        <li><a href="mailto:alonshabat@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/alon-shabat/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/OakSat" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://medium.com/@alonshabat" target="_blank" rel="noopener noreferrer">Medium</a></li>
+      </ul>
+      <p class="footer-copy">© <span data-year>2026</span> Alon Shabat</p>
+      <p class="footer-note">
+        NOTE: Feel free to browse, learn from, or even reuse parts of this website’s
+        code — that’s what it’s here for. Just one small favor: please don’t copy
+        my analytics tags. It’ll mess up my stats, and we’ll both have to live with
+        that awkwardness.
+      </p>
+    </div>
+  </footer>
+
 <script src="src/switcher.js"></script>
 </body>
 </html>

@@ -1,21 +1,41 @@
-  const toggleButton = document.getElementById("theme-toggle");
-  console.log("Running.1..")
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-  function updateThemeButton() {
-    const isDark = document.documentElement.classList.contains("dark");
-    toggleButton.textContent = isDark ? "Light theme" : "Dark theme";
+  function savedTheme() {
+    try {
+      return localStorage.getItem("theme");
+    } catch (e) {
+      return null;
+    }
   }
 
-  toggleButton.addEventListener("click", () => {
+  function applyTheme(isDark) {
+    root.classList.toggle("dark", isDark);
+    if (button) button.setAttribute("aria-pressed", String(isDark));
+  }
 
-    document.documentElement.classList.toggle("dark");
+  if (button) {
+    button.addEventListener("click", () => {
+      const isDark = !root.classList.contains("dark");
+      applyTheme(isDark);
+      try {
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      } catch (e) {
+        /* storage blocked: the choice lasts for this page view only */
+      }
+    });
+  }
 
-    const isDark = document.documentElement.classList.contains("dark");
-
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-
-    updateThemeButton();
+  // Follow OS theme changes until the visitor picks a theme themselves.
+  systemDark.addEventListener("change", (event) => {
+    if (!savedTheme()) applyTheme(event.matches);
   });
-  console.log("Running..2.")
 
-  updateThemeButton();
+  applyTheme(root.classList.contains("dark"));
+
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+})();
